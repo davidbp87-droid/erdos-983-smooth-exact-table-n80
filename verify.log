@@ -1,0 +1,8 @@
+all 276 records: witness + upper-cut infeasibility OK
+f(pi(n)+1,n)=R(n) for 66 of 69 n in 12..80; exceptions: [(22, 5, 4), (23, 5, 4), (24, 5, 4)]
+independent recomputation (enumeration separation) n<=36: OK (100 values)
+negative control 1 (f+1): correctly rejected
+negative control 2 (duplicate witness element): correctly rejected
+negative control 3 (composite in cut): correctly rejected
+negative control 4 (no cuts): correctly rejected
+PASS
