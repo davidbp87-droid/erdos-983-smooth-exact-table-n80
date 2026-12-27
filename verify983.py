@@ -23,7 +23,7 @@ def supp(i,ps): return frozenset(p for p in ps if i%p==0)
 
 def endpoint_R(n):
     ps=primes_upto(n); s=len(primes_upto(int(n**0.5)))
-    return min([2*s+1]+[len(primes_upto(n//p))+i for i,p in enumerate(ps)])
+    return min([2*s+1]+[len(primes_upto(n//p))+i for i,p in enumerate(ps[:s])])  # 1<=i<=pi(sqrt(n))
 
 def check_witness(rec):
     n,k,f,A=rec['n'],rec['k'],rec['f'],rec['witness_r_f_minus_1']

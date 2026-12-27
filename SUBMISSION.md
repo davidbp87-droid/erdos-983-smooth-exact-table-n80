@@ -6,9 +6,9 @@
 binary program is infeasible at \(r=f\), verified independently by
 `verify983.py` with enumeration separation recomputation for \(n\le36\) and
 negative controls). In particular \(f(\pi(n)+1,n)=R(n)=
-\min(2\pi(\sqrt n)+1,\min_i(\pi(n/p_i)+i-1))\) for \(25\le n\le80\) (and for
-\(12\le n\le21\)), with exceptions \(n=22,23,24\) where
-\(f(\pi(n)+1,n)=5=R(n)+1\) under 1-indexed \(p_i\). This is a finite partial
+\min(2\pi(\sqrt n)+1,\min_{1\le i\le\pi(\sqrt n)}(\pi(n/p_i)+i-1))\)
+for all \(12\le n\le80\), including \(n=22,23,24\) (range on \(i\)
+restored after reviewer correction, 2026-12-27). This is a finite partial
 result only: not a complete solution of #983 and not prize-eligible. Prior
 work (Erdős–Straus; Price/GPT-5.5 Pro; AfwAllah's 2026-12-21 partial
 submission) and novelty searches (2026-12-26) are declared in `README.md`.

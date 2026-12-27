@@ -28,7 +28,7 @@ in general, to estimate \(f(k,n)\), particularly for \(\pi(n)+1<k=o(n)\).
   reviewed 2026-12-22 (PARTIAL): asymptotic transition results for
   \(k=\pi(n)+t\) (Theorem 1 not checked by the reviewer) and an endpoint
   upper-bound formula
-  \(f(\pi(n)+1,n)\le R(n)=\min(2s+1,\min_i(\pi(n/p_i)+i-1))\),
+  \(f(\pi(n)+1,n)\le R(n)=\min(2s+1,\min_{1\le i\le\pi(\sqrt n)}(\pi(n/p_i)+i-1))\),
   \(s=\pi(\sqrt n)\), \(p_i\) the \(i\)-th prime, whose upper half the reviewer
   checked and whose exact lower half was not checked. The submission disclaims
   priority for the endpoint formula (Price's path construction). The review
@@ -41,19 +41,17 @@ in general, to estimate \(f(k,n)\), particularly for \(\pi(n)+1<k=o(n)\).
 The table in `table983.csv` (certificates in `results983.json`) gives the exact
 values of \(f(\pi(n)+t,n)\) for every \(12\le n\le 80\) and \(t\in\{1,2,3,4\}\)
 (276 values). In particular, with
-\(R(n)=\min(2\pi(\sqrt n)+1,\min_i(\pi(n/p_i)+i-1))\) (\(p_i\) the \(i\)-th
-prime, \(i\) 1-indexed):
+\(R(n)=\min(2\pi(\sqrt n)+1,\min_{1\le i\le\pi(\sqrt n)}(\pi(n/p_i)+i-1))\)
+(\(p_i\) the \(i\)-th prime, \(i\) 1-indexed; the range
+\(1\le i\le\pi(\sqrt n)\) is essential -- reviewer correction,
+2026-12-27):
 
-- \(f(\pi(n)+1,n)=R(n)\) for 66 of the 69 values of \(n\) in \(12\le n\le80\);
-- the exceptions are \(n=22,23,24\), where \(f(\pi(n)+1,n)=5=R(n)+1\)
-  (witnesses: e.g. \(n=22\), \(A=\{11,13,14,15,17,19,20,21,22\}\), for which
-  every 4 primes cover at most 4 elements of \(A\)).
+- \(f(\pi(n)+1,n)=R(n)\) for all 69 values of \(n\) in \(12\le n\le80\),
+  including \(n=22,23,24\) where \(f=R=5\).
 
-So the endpoint formula \(f(\pi(n)+1,n)\le R(n)\), read literally with
-1-indexed \(p_i\) and no further hypothesis, fails at \(n=22,23,24\); this is
-presumably an indexing or small-\(n\) hypothesis issue in the formula as
-summarised in the review, not a claim against the asymptotic results. For
-\(25\le n\le80\) the table is consistent with \(f(\pi(n)+1,n)=R(n)\) exactly.
+An earlier version of this README omitted the range on \(i\), which
+made \(R(22)=R(23)=R(24)=4\) and suggested spurious exceptions there;
+with the range restored there are no exceptions in the table.
 
 Sample rows (\(n,\pi(n),f(\pi+1,n),f(\pi+2,n),f(\pi+3,n),f(\pi+4,n),R(n)\)):
 \((20,8,4,3,3,3,4)\), \((40,12,6,5,5,4,6)\), \((60,17,7,6,5,5,7)\),
@@ -125,8 +123,7 @@ should be read as an independent confirmation with certificates.
 
 ## Caveats
 
-- Finite table only; no asymptotic claim. The \(n=22,23,24\) observation
-  concerns the endpoint formula as literally summarised in the cited review.
+- Finite table only; no asymptotic claim.
 - Upper-bound certificates are cut lists plus MILP infeasibility, not
   solver-free proofs.
 - Not peer reviewed. AI-generated; see `SUBMISSION.md`.

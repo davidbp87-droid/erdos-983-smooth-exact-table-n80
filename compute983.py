@@ -69,7 +69,7 @@ def exists_A(n,k,r):
 
 def endpoint_R(n):
     ps=primes_upto(n); s=len(primes_upto(int(n**0.5)))
-    vals=[2*s+1]+[len(primes_upto(n//p))+i for i,p in enumerate(ps)]  # pi(n/p_i)+i-1, i 0-based => +i
+    vals=[2*s+1]+[len(primes_upto(n//p))+i for i,p in enumerate(ps[:s])]  # pi(n/p_i)+i-1, 1<=i<=pi(sqrt(n)) (reviewer correction 2026-12-27)
     return min(vals)
 
 def main():
